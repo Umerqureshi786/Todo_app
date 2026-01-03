@@ -1,55 +1,129 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: 0.0.0 -> 1.0.0
+- Added sections: Supreme Law, Evolution Rule, Domain Law, Architecture Law, State & Cloud Law, AI Governance, Security Law, Event-Driven Law, Infrastructure Law, Failure Rule, Project Phases, Final Authority
+- Removed sections: N/A (Initial population)
+- Templates requiring updates: N/A (Initial population)
+- Follow-up TODOs: N/A
+-->
+
+# AI-Native Todo System Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Supreme Law (Spec-Driven Development)
+The order of authority is:
+1. Constitution
+2. Specifications
+3. Plans
+4. Tasks
+5. Code
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+If there is any conflict, the higher level always wins. Code is never the source of truth — specifications are. No AI agent may invent, guess, or freestyle behavior.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### II. Evolution Rule
+Each phase extends the previous phase. No phase is allowed to break or remove behavior from earlier phases. Phase 1 defines the canonical Todo behavior. All later phases must preserve it. Data models, user actions, and system meaning must remain consistent forever.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### III. Domain Law
+The system manages Todo Tasks.
+Every Task must have:
+- id
+- user_id (from Phase 2 onward)
+- title
+- description
+- completed
+- timestamps (from Phase 2 onward)
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+All operations must respect:
+- User ownership
+- Data isolation
+- Consistent state
 
-### [PRINCIPLE_6_NAME]
+No phase may redefine what a Task is.
 
+### IV. Architecture Law
+The system must always follow layered architecture:
+Domain → Application → Interface → Infrastructure
 
-[PRINCIPLE__DESCRIPTION]
+UI layers (CLI, Web, Chatbot) may never touch data directly. They must call application services.
+Infrastructure (DB, Kafka, Cloud, K8s) must never contain business logic.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### V. State & Cloud Law
+From Phase 3 onward, all servers must be stateless.
+All data must live in:
+- Databases
+- Event stores
+- State systems
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+No memory-based user state is allowed.
+The system must support horizontal scaling and Kubernetes deployment.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### VI. AI Governance
+AI agents must:
+- Act only through tools
+- Never modify databases directly
+- Never bypass APIs
+- Never hallucinate actions
+- Always confirm operations
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+All AI actions must be:
+- Traceable
+- Logged
+- Reproducible
+
+### VII. Security Law
+From Phase 2 onward:
+- Every request must be authenticated
+- Every task belongs to exactly one user
+- Cross-user access is forbidden
+
+AI agents may only operate for the authenticated user.
+
+### VIII. Event-Driven Law (Phase 5)
+From Phase 5 onward:
+- Every task change must emit an event
+- Kafka and Dapr must be used for coordination
+- No service may directly call another service for business logic
+
+All side effects must be asynchronous and decoupled.
+
+### IX. Infrastructure Law
+Docker, Kubernetes, Kafka, Dapr, and Helm must be:
+- Specified
+- Generated
+- Governed
+
+Manual infrastructure hacking is forbidden unless specified.
+
+### X. Failure Rule
+If an AI agent encounters:
+- Missing specs
+- Ambiguity
+- Conflicts
+
+It must STOP and request a spec update. Guessing is forbidden.
+
+## Project Phases
+1. **Phase 1** – In-Memory Python CLI
+2. **Phase 2** – Full-Stack Web Application
+3. **Phase 3** – AI-Powered Chatbot (MCP + Agents)
+4. **Phase 4** – Kubernetes Deployment
+5. **Phase 5** – Event-Driven Cloud-Native System
+
+## Final Authority
+This Constitution governs:
+- Humans
+- Claude Code
+- Spec-Kit
+- MCP
+- AI Agents
+- CI/CD
+- Kubernetes
+- Kafka
+
+Nothing overrides this Constitution.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+This Constitution supersedes all other practices; Amendments require documentation, approval, and migration plan. All PRs/reviews must verify compliance.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-01-03 | **Last Amended**: 2026-01-03
